@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كيانا العقارية | تطوير عقاري سينمائي بجدة</title>
+<meta name="description" content="كيانا العقارية بجدة، حي الروضة. تطوير عقاري، تسويق وبيع، استشارات، وإدارة أملاك. شريكك الموثوق في السوق العقاري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100E0C; --bg2:#17130F; --bg3:#1E1814; --panel:#1A1511;
+  --ivory:#EDE7DD; --ivory-soft:#C7BEAF; --muted:#928774;
+  --gold:#C9A24B; --gold-d:#A9863A; --bronze:#A06B43;
+  --line:rgba(201,162,75,.16); --line2:rgba(237,231,221,.1);
+  --shadow:0 30px 70px -30px rgba(0,0,0,.8);
+  --r:16px; --maxw:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--ivory);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.en{font-family:'Sora',sans-serif}
+.serif{font-family:'Playfair Display',serif}
+h1,h2,h3{line-height:1.34;font-weight:800;letter-spacing:normal}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,5vw,52px)}
+section{padding-block:clamp(70px,10vw,128px)}
+
+#pre{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;transition:opacity .5s}
+#pre .pl{font-family:'Playfair Display',serif;font-size:2.6rem;color:var(--gold);letter-spacing:.06em}
+#pre .pl span{display:inline-block;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+#prog{position:fixed;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--bronze));transform:scaleX(0);transform-origin:right;z-index:1000;box-shadow:0 0 12px rgba(201,162,75,.5)}
+
+header{position:fixed;top:0;inset-inline:0;z-index:900;transition:.4s}
+header .bar{display:flex;align-items:center;justify-content:space-between;padding-block:20px;transition:.4s}
+header.scrolled{background:rgba(16,14,12,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header.scrolled .bar{padding-block:13px}
+.logo{display:flex;align-items:center;gap:13px;font-weight:900;font-size:1.34rem;color:var(--ivory)}
+.logo .mk{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--bronze));display:grid;place-items:center;color:#1a140c;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--gold);letter-spacing:.2em;margin-top:-3px}
+nav.desk{display:flex;align-items:center;gap:30px}
+nav.desk a{font-size:.95rem;font-weight:500;color:var(--ivory-soft);position:relative;transition:.25s}
+nav.desk a::after{content:"";position:absolute;inset-inline-start:0;bottom:-6px;width:0;height:1.5px;background:var(--gold);transition:.3s}
+nav.desk a:hover{color:var(--gold)}nav.desk a:hover::after{width:100%}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a140c;padding:12px 24px;border-radius:50px;font-weight:700;font-size:.95rem;transition:.3s;border:none;cursor:pointer}
+.cta-btn:hover{background:var(--ivory);transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(201,162,75,.5)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2px;background:var(--ivory);transition:.3s;border-radius:2px}
+
+.menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;background:var(--bg2);z-index:950;transform:translateX(106%);transition:transform .42s cubic-bezier(.4,0,.2,1);box-shadow:-20px 0 60px -30px rgba(0,0,0,.7);padding:90px 30px 30px;display:flex;flex-direction:column;gap:6px;border-inline-start:1px solid var(--line)}
+.menu.open{transform:translateX(0)}
+.menu a{padding:14px 4px;font-size:1.1rem;font-weight:500;border-bottom:1px solid var(--line2);color:var(--ivory)}
+.menu .cta-btn{margin-top:18px;justify-content:center}
+.mclose{position:absolute;top:24px;inset-inline-start:24px;background:none;border:none;font-size:1.9rem;color:var(--ivory);cursor:pointer;line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:940;opacity:0;visibility:hidden;transition:.4s}
+.scrim.open{opacity:1;visibility:visible}
+
+/* HERO full-bleed */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.2) translate(-2%,-1.6%)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,14,12,.96) 6%,rgba(16,14,12,.55) 45%,rgba(16,14,12,.35) 100%)}
+.hero-bg .glow{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(201,162,75,.18),transparent 55%);z-index:1;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(4%,3%)}}
+.hero-content{position:relative;z-index:2;width:100%;padding-block:clamp(50px,9vw,110px)}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:11px;font-family:'Sora',sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.hero .eyebrow::before{content:"";width:38px;height:1.5px;background:var(--gold)}
+.hero h1{font-size:clamp(2.5rem,6.5vw,5rem);line-height:1.12;margin-bottom:24px;max-width:18ch}
+.hero h1 .accent{color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-weight:600}
+.kin{display:block;overflow:hidden}
+.kin>span{display:block;transform:translateY(110%);animation:rise 1s cubic-bezier(.16,1,.3,1) forwards}
+.kin.k2>span{animation-delay:.13s}
+@keyframes rise{to{transform:translateY(0)}}
+.hero p.lead{font-size:clamp(1.05rem,1.7vw,1.26rem);color:var(--ivory-soft);max-width:52ch;margin-bottom:34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:50px;border:1.5px solid rgba(237,231,221,.25);color:var(--ivory);font-weight:600;font-size:.95rem;transition:.3s;background:rgba(237,231,221,.03)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+/* progress dots strip */
+.hero-strip{position:absolute;inset-block-end:26px;inset-inline-end:clamp(20px,5vw,52px);z-index:3;display:flex;gap:10px;align-items:center}
+.hero-strip .dot{width:42px;height:3px;border-radius:3px;background:rgba(237,231,221,.2);overflow:hidden;position:relative}
+.hero-strip .dot i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;animation:fill 6s linear infinite}
+.hero-strip .dot:nth-child(2) i{animation-delay:2s}
+.hero-strip .dot:nth-child(3) i{animation-delay:4s}
+@keyframes fill{0%{transform:scaleX(0)}50%,100%{transform:scaleX(1)}}
+
+/* Trust */
+.trust{background:var(--bg2);border-block:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:space-around;gap:24px;padding-block:34px}
+.trust .ti{display:flex;align-items:center;gap:13px}
+.trust .ti .ic{font-size:1.6rem;color:var(--gold)}
+.trust .ti b{font-size:1.18rem;font-weight:800;display:block;color:var(--ivory)}
+.trust .ti b .en{color:var(--gold)}
+.trust .ti span{font-size:.85rem;color:var(--muted)}
+
+.sec-head{margin-bottom:clamp(40px,5vw,64px);max-width:680px}
+.sec-head .kick{font-family:'Sora',sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:16px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.26}
+.sec-head h2 .serif{color:var(--gold);font-style:italic}
+.sec-head p{color:var(--ivory-soft);margin-top:16px;font-size:1.06rem}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,68px);align-items:center}
+.about-frame{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:5/6;border:1px solid var(--line)}
+.about-frame img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+.about-frame .ov{position:absolute;inset-block-end:0;inset-inline:0;padding:26px;background:linear-gradient(to top,rgba(16,14,12,.92),transparent);font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--gold)}
+.about-txt h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:22px}
+.about-txt h2 .serif{color:var(--gold);font-style:italic}
+.about-txt p{color:var(--ivory-soft);margin-bottom:16px}
+.about-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.about-pills span{background:var(--bg3);border:1px solid var(--line);padding:8px 18px;border-radius:50px;font-size:.88rem;font-weight:500;color:var(--gold)}
+
+/* Services — list rows */
+.svcs{background:var(--bg2)}
+.svc-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,48px);align-items:center;padding-block:32px;border-bottom:1px solid var(--line);transition:.4s;position:relative}
+.svc-row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,162,75,.05),transparent);opacity:0;transition:.4s}
+.svc-row:hover::before{opacity:1}
+.svc-row:hover{padding-inline-start:14px}
+.svc-row .num{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);position:relative;z-index:1}
+.svc-row .body{position:relative;z-index:1}
+.svc-row h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-bottom:6px;color:var(--ivory)}
+.svc-row p{color:var(--ivory-soft);font-size:1rem;max-width:62ch}
+.svc-row .ar{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--gold);transition:.35s;flex-shrink:0}
+.svc-row:hover .ar{background:var(--gold);color:#1a140c;transform:translateX(-6px)}
+
+/* Gallery — cinematic */
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal-grid figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s;filter:saturate(.92) brightness(.92)}
+.gal-grid figure:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(1)}
+.gal-grid figcaption{position:absolute;inset:0;display:flex;align-items:flex-end;padding:18px;background:linear-gradient(to top,rgba(16,14,12,.85),transparent 55%);color:var(--ivory);font-weight:600;font-size:.98rem}
+.gal-grid figcaption .tg{font-family:'Sora';font-size:.68rem;letter-spacing:.18em;color:var(--gold);display:block;text-transform:uppercase;margin-bottom:3px}
+.gal-grid .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal-grid .reg{aspect-ratio:4/3}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why-card{padding:36px 30px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(160deg,var(--bg3),var(--bg2));transition:.35s;position:relative;overflow:hidden}
+.why-card::after{content:"";position:absolute;top:0;inset-inline-end:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:inline-end;transition:.5s}
+.why-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.why-card:hover::after{transform:scaleX(1)}
+.why-card .num{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--gold);line-height:1;margin-bottom:18px}
+.why-card h3{font-size:1.3rem;margin-bottom:10px;color:var(--ivory)}
+.why-card p{color:var(--ivory-soft);font-size:.98rem}
+
+/* Testimonials */
+.tst{background:var(--bg2)}
+.tst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.tst-card{background:linear-gradient(160deg,var(--bg3),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:36px 30px;position:relative}
+.tst-card .q{font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--gold);line-height:.6;opacity:.4;margin-bottom:8px}
+.tst-card .stars{color:var(--gold);letter-spacing:3px;margin-bottom:14px}
+.tst-card p{color:var(--ivory-soft);font-size:1.04rem;font-style:italic}
+.tst-card .by{margin-top:20px;font-size:.84rem;color:var(--muted);font-weight:500}
+
+/* Location */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,56px);align-items:stretch}
+.loc-info{display:flex;flex-direction:column;gap:24px}
+.loc-row{display:flex;gap:16px;align-items:flex-start}
+.loc-row .ic{width:48px;height:48px;flex-shrink:0;border-radius:13px;background:var(--bg3);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.loc-row h4{font-size:1.08rem;margin-bottom:4px;color:var(--ivory)}
+.loc-row p{color:var(--ivory-soft);font-size:.97rem}
+.loc-row p .en{direction:ltr;display:inline-block}
+.loc-map{border-radius:var(--r);overflow:hidden;min-height:360px;border:1px solid var(--line)}
+.loc-map iframe{width:100%;height:100%;border:0;min-height:360px;filter:grayscale(.4) invert(.9) contrast(.9) hue-rotate(180deg)}
+
+/* Booking */
+.book{background:radial-gradient(circle at 80% 10%,rgba(201,162,75,.1),transparent 50%),var(--bg)}
+.book-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(34px,5vw,64px);align-items:center}
+.book-copy h2{font-size:clamp(2rem,3.8vw,2.9rem);line-height:1.22;margin-bottom:20px}
+.book-copy h2 .serif{color:var(--gold);font-style:italic}
+.book-copy p{color:var(--ivory-soft);margin-bottom:26px}
+.book-copy .wa-line{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ivory);font-size:1.12rem}
+.book-copy .wa-line .en{direction:ltr}
+.form{background:linear-gradient(160deg,var(--bg3),var(--panel));border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,42px);box-shadow:var(--shadow)}
+.form .fld{margin-bottom:18px}
+.form label{display:block;font-size:.88rem;font-weight:600;color:var(--ivory-soft);margin-bottom:7px}
+.form input,.form select,.form textarea{width:100%;font-family:'Tajawal',sans-serif;font-size:1rem;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ivory);transition:.25s}
+.form input::placeholder,.form textarea::placeholder{color:var(--muted)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.12)}
+.form select option{background:var(--bg2);color:var(--ivory)}
+.form textarea{resize:vertical;min-height:90px}
+.form .submit{width:100%;justify-content:center;font-size:1.05rem;padding:15px}
+
+.fab{position:fixed;inset-block-end:24px;inset-inline-end:24px;z-index:800;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);transition:.3s;animation:fbob 3s ease-in-out infinite}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:32px;height:32px;fill:#fff}
+@keyframes fbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+footer{background:var(--bg2);color:var(--ivory-soft);padding-block:58px 30px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:42px}
+footer .logo{color:var(--ivory);margin-bottom:16px}
+footer .fcol h4{color:var(--ivory);font-size:1.04rem;margin-bottom:16px}
+footer .fcol a{display:block;padding:5px 0;color:var(--ivory-soft);font-size:.94rem;transition:.25s}
+footer .fcol a:hover{color:var(--gold)}
+footer .fabout{max-width:40ch;font-size:.95rem}
+.foot-bot{border-top:1px solid var(--line2);padding-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:.86rem}
+.foot-bot a{color:var(--gold);font-weight:600}
+.foot-bot .en{direction:ltr;display:inline-block}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:900px){
+  nav.desk,.cta-btn.head{display:none}
+  .burger{display:flex}
+  .about-grid,.loc-grid,.book-grid{grid-template-columns:1fr}
+  .about-frame{aspect-ratio:16/11;order:-1}
+  .why-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-grid .big{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
+  .svc-row{grid-template-columns:auto 1fr;gap:18px}
+  .svc-row .ar{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .trust .wrap{justify-content:flex-start;gap:18px}
+  .gal-grid{grid-template-columns:1fr}
+  .gal-grid .big{grid-column:span 1}
+  .foot-grid{grid-template-columns:1fr}
+  .fab{width:54px;height:54px;inset-inline-end:18px;inset-block-end:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .kin>span{transform:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="pre"><div class="pl serif"><span>كيانا</span></div></div>
+<div id="prog"></div>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a href="#top" class="logo">
+      <span class="mk">K</span>
+      <span>كيانا العقارية<small class="en">KAYANA REAL ESTATE</small></span>
+    </a>
+    <nav class="desk">
+      <a href="#about">عن المكتب</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#gallery">السوق العقاري</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#location">الموقع</a>
+      <a href="#book" class="cta-btn head">ابدأ طلبك</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="menu" id="menu">
+  <button class="mclose" id="mclose" aria-label="إغلاق">&times;</button>
+  <a href="#about">عن المكتب</a>
+  <a href="#services">خدماتنا</a>
+  <a href="#gallery">السوق العقاري</a>
+  <a href="#why">لماذا نحن</a>
+  <a href="#testimonials">آراء العملاء</a>
+  <a href="#location">الموقع والدوام</a>
+  <a href="#book" class="cta-btn">ابدأ طلبك</a>
+</nav>
+
+<main id="top">
+
+<!-- HERO full-bleed -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="assets/img/arch-01.jpg" alt="ناطحات سحاب ومشاريع عقارية بجدة">
+    <div class="glow"></div>
+  </div>
+  <div class="hero-content">
+    <div class="wrap">
+      <span class="eyebrow en">REAL ESTATE DEVELOPMENT · JEDDAH</span>
+      <h1>
+        <span class="kin"><span>نصنع المشهد العقاري</span></span>
+        <span class="kin k2"><span><span class="accent">الذي يدوم</span> في جدة</span></span>
+      </h1>
+      <p class="lead">كيانا العقارية شريكك الموثوق في التطوير والتسويق والاستشارات وإدارة الأملاك. رؤية تقرأ السوق، وتنفيذ يصنع القيمة.</p>
+      <div class="hero-actions">
+        <a href="#book" class="cta-btn">احجز استشارتك</a>
+        <a href="#services" class="btn-ghost">استكشف خدماتنا</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip"><span class="dot"><i></i></span><span class="dot"><i></i></span><span class="dot"><i></i></span></div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" style="padding-block:0">
+  <div class="wrap">
+    <div class="ti"><span class="ic">★</span><div><b><span class="en">4.5</span> تقييم</b><span>رضا عملائنا</span></div></div>
+    <div class="ti"><span class="ic">⌖</span><div><b>جدة</b><span>حي الروضة</span></div></div>
+    <div class="ti"><span class="ic">⌂</span><div><b>تطوير عقاري</b><span>تخصصنا الأساسي</span></div></div>
+    <div class="ti"><span class="ic">✦</span><div><b>شريك موثوق</b><span>في السوق العقاري</span></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-frame rv">
+      <img src="assets/img/villa-03.jpg" alt="عقار فاخر">
+      <div class="ov serif">عقار يُبنى بثقة</div>
+    </div>
+    <div class="about-txt rv d1">
+      <span class="kick" style="font-family:'Sora';font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:16px">عن كيانا</span>
+      <h2>مكتب عقاري يصنع <span class="serif">القيمة</span></h2>
+      <p>في كيانا العقارية بجدة، نتعامل مع العقار كقرار استراتيجي طويل المدى. نرافق عملاءنا من الفكرة الأولى حتى التسليم والإدارة، برؤية واضحة واحترام كامل لرأس المال.</p>
+      <p>نمزج دراسة السوق الواقعية بالتنفيذ المنضبط والتسويق الذكي، لنحوّل كل فرصة عقارية إلى أصل يحقق عائداً مستداماً.</p>
+      <div class="about-pills">
+        <span>تطوير عقاري</span><span>تسويق وبيع</span><span>استشارات</span><span>إدارة أملاك</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="svcs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">ماذا نقدّم</span>
+      <h2>خدمات عقارية <span class="serif">متكاملة</span></h2>
+      <p>أربعة محاور تغطي رحلة العقار كاملة، من الفكرة إلى العائد.</p>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row rv">
+        <span class="num serif">01</span>
+        <div class="body"><h3>تطوير عقاري</h3><p>من دراسة الجدوى وتخطيط المشروع إلى الإشراف والتسليم، نطوّر العقار وفق رؤية تحقّق أعلى قيمة سوقية ممكنة.</p></div>
+        <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      </div>
+      <div class="svc-row rv">
+        <span class="num serif">02</span>
+        <div class="body"><h3>تسويق وبيع</h3><p>حملات تسويقية مدروسة وعرض احترافي للعقار يصل بالمعروض إلى المشتري المناسب، ويسرّع إتمام الصفقة.</p></div>
+        <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      </div>
+      <div class="svc-row rv">
+        <span class="num serif">03</span>
+        <div class="body"><h3>استشارات عقارية</h3><p>قراءة دقيقة للسوق وتقييم للفرص والمخاطر، نمنحك توصيات واضحة تدعم قرار الشراء أو البيع أو الاستثمار.</p></div>
+        <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      </div>
+      <div class="svc-row rv">
+        <span class="num serif">04</span>
+        <div class="body"><h3>إدارة أملاك</h3><p>إدارة منضبطة للعقارات والوحدات: تأجير، صيانة، وتحصيل، تحفظ قيمة الأصل وتريح المالك تماماً.</p></div>
+        <span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">من السوق العقاري</span>
+      <h2>نخدم <span class="serif">كل أنواع العقار</span></h2>
+      <p>لقطات تعريفية لطبيعة القطاعات التي نعمل بها: ناطحات، فلل، مكاتب، ومساحات داخلية. (صور توضيحية للقطاع العقاري)</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="rv big"><img src="assets/img/arch-03.jpg" alt="ناطحات سحاب"><figcaption><span class="tg en">TOWERS</span>أبراج ومجمعات</figcaption></figure>
+      <figure class="rv d1 reg"><img src="assets/img/villa-02.jpg" alt="فيلا"><figcaption><span class="tg en">VILLAS</span>فلل خاصة</figcaption></figure>
+      <figure class="rv d2 reg"><img src="assets/img/int-03.jpg" alt="تصميم داخلي"><figcaption><span class="tg en">INTERIORS</span>مساحات داخلية</figcaption></figure>
+      <figure class="rv d1 reg"><img src="assets/img/office-01.jpg" alt="مكاتب تجارية"><figcaption><span class="tg en">COMMERCIAL</span>مكاتب تجارية</figcaption></figure>
+      <figure class="rv d2 reg"><img src="assets/img/arch-06.jpg" alt="واجهة معمارية"><figcaption><span class="tg en">ARCHITECTURE</span>واجهات معمارية</figcaption></figure>
+      <figure class="rv d3 reg"><img src="assets/img/arch-04.jpg" alt="واجهة عقارية راقية"><figcaption><span class="tg en">LUXURY</span>عقار راقٍ</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="svcs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">لماذا كيانا</span>
+      <h2>ثلاثة أسباب <span class="serif">تجعلنا خيارك</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv"><div class="num serif">01</div><h3>رؤية تقرأ السوق</h3><p>قرارات مبنية على فهم واقعي لسوق جدة العقاري، تحمي رأس مالك وترفع عائدك بدل التخمين.</p></div>
+      <div class="why-card rv d1"><div class="num serif">02</div><h3>وضوح وشفافية</h3><p>نشرح كل خطوة وكل رقم بوضوح كامل، فتعرف دائماً أين يقف مشروعك وما الخطوة القادمة.</p></div>
+      <div class="why-card rv d2"><div class="num serif">03</div><h3>خدمة متكاملة</h3><p>من التطوير إلى الإدارة تحت سقف واحد، شريك واحد يرافقك في رحلة العقار كاملة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="tst">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">آراء العملاء</span>
+      <h2>ثقة تُبنى <span class="serif">بالنتائج</span></h2>
+    </div>
+    <div class="tst-grid">
+      <div class="tst-card rv"><div class="q serif">”</div><div class="stars">★★★★★</div><p>«تعامل احترافي وصادق من البداية للنهاية. شرحوا لي خيارات الاستثمار بوضوح وساعدوني أختار الأنسب.»</p><div class="by">عميل عبر تقييمات قوقل</div></div>
+      <div class="tst-card rv d1"><div class="q serif">”</div><div class="stars">★★★★★</div><p>«إدارة أملاكهم مرتبة جداً، صرت مرتاح من ناحية التأجير والصيانة والتحصيل بدون أي عناء.»</p><div class="by">عميل عبر تقييمات قوقل</div></div>
+      <div class="tst-card rv d2"><div class="q serif">”</div><div class="stars">★★★★☆</div><p>«تسويق قوي للعقار وبيع أسرع مما توقعت. فريق متعاون ويرد على كل الاستفسارات بسرعة.»</p><div class="by">عميل عبر تقييمات قوقل</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">زورونا</span>
+      <h2>الموقع <span class="serif">والدوام</span></h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info rv">
+        <div class="loc-row"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h4>العنوان</h4><p>جدة، حي الروضة، شارع قاسم زينة</p></div></div>
+        <div class="loc-row"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h4>أوقات الدوام</h4><p>السبت إلى الخميس: <span class="en">9:00 ص ‑ 9:00 م</span><br>الجمعة: إجازة</p></div></div>
+        <div class="loc-row"><div class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.6a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.5-1.2a2 2 0 012.1-.5c.8.3 1.7.6 2.6.7a2 2 0 011.7 2z"/></svg></div><div><h4>تواصل واتساب</h4><p><span class="en">+966 55 249 0925</span></p></div></div>
+        <a href="#book" class="cta-btn" style="align-self:flex-start;margin-top:6px">أرسل طلبك الآن</a>
+      </div>
+      <div class="loc-map rv d1">
+        <iframe title="موقع كيانا العقارية" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%D8%AD%D9%8A%20%D8%A7%D9%84%D8%B1%D9%88%D8%B6%D8%A9%20%D8%AC%D8%AF%D8%A9&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book" class="book">
+  <div class="wrap book-grid">
+    <div class="book-copy rv">
+      <span class="kick" style="font-family:'Sora';font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:16px">ابدأ معنا</span>
+      <h2>أرسل طلبك <span class="serif">عبر واتساب</span></h2>
+      <p>عبّئ النموذج وسيصلك ردّنا مباشرة على واتساب. سواء كنت ترغب بالبيع، الشراء، التطوير، التسويق، أو استشارة، نحن هنا.</p>
+      <div class="wa-line">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="#25D366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.738-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span class="en">+966 55 249 0925</span>
+      </div>
+    </div>
+    <form class="form rv d1" id="waForm" novalidate>
+      <div class="fld"><label for="f-name">الاسم</label><input id="f-name" type="text" placeholder="اكتب اسمك" autocomplete="name"></div>
+      <div class="fld"><label for="f-type">نوع الطلب</label>
+        <select id="f-type">
+          <option value="بيع">بيع</option>
+          <option value="شراء">شراء</option>
+          <option value="تطوير">تطوير</option>
+          <option value="تسويق">تسويق</option>
+          <option value="استشارة">استشارة</option>
+        </select>
+      </div>
+      <div class="fld"><label for="f-city">المدينة / الحي</label><input id="f-city" type="text" placeholder="مثال: جدة، حي الروضة"></div>
+      <div class="fld"><label for="f-notes">ملاحظة</label><textarea id="f-notes" placeholder="أخبرنا بتفاصيل طلبك"></textarea></div>
+      <button type="submit" class="cta-btn submit">إرسال عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="fcol">
+        <a href="#top" class="logo"><span class="mk">K</span><span>كيانا العقارية<small class="en">KAYANA REAL ESTATE</small></span></a>
+        <p class="fabout">شريكك الموثوق في التطوير والتسويق والاستشارات وإدارة الأملاك بجدة. نصنع المشهد العقاري الذي يدوم.</p>
+      </div>
+      <div class="fcol">
+        <h4>روابط</h4>
+        <a href="#about">عن المكتب</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#gallery">السوق العقاري</a>
+        <a href="#why">لماذا نحن</a>
+        <a href="#book">ابدأ طلبك</a>
+      </div>
+      <div class="fcol">
+        <h4>تواصل</h4>
+        <a href="https://wa.me/966552490925" target="_blank" rel="noopener">واتساب: <span class="en">+966 55 249 0925</span></a>
+        <a href="#location">جدة، حي الروضة</a>
+        <a href="#location">السبت ‑ الخميس</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span class="en" id="yr">2026</span> كيانا العقارية. جميع الحقوق محفوظة.</span>
+      <span>تصميم الموقع: <a href="https://az212z.github.io/ali-design/#services" target="_blank" rel="noopener">وَقْع · علي</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/966552490925" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.738-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+window.addEventListener('load',()=>{const p=document.getElementById('pre');p.style.opacity='0';setTimeout(()=>p.style.display='none',520);});
+setTimeout(()=>{const p=document.getElementById('pre');if(p){p.style.opacity='0';setTimeout(()=>p.style.display='none',520);}},2500);
+
+const hdr=document.getElementById('hdr'),prog=document.getElementById('prog');
+function onScroll(){
+  const y=window.scrollY||document.documentElement.scrollTop;
+  hdr.classList.toggle('scrolled',y>40);
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const menu=document.getElementById('menu'),scrim=document.getElementById('scrim'),burger=document.getElementById('burger'),mclose=document.getElementById('mclose');
+function openM(){menu.classList.add('open');scrim.classList.add('open');}
+function closeM(){menu.classList.remove('open');scrim.classList.remove('open');}
+burger.addEventListener('click',openM);mclose.addEventListener('click',closeM);scrim.addEventListener('click',closeM);
+
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2600);
+
+const headerH=()=>document.getElementById('hdr').offsetHeight+12;
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',ev=>{
+    const id=a.getAttribute('href');
+    if(id==='#'||id==='#top'){return;}
+    const t=document.querySelector(id);
+    if(!t)return;
+    ev.preventDefault();closeM();
+    t.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+    t.classList.add('in');
+    const html=document.documentElement;const prev=html.style.scrollBehavior;html.style.scrollBehavior='auto';
+    const y=t.getBoundingClientRect().top+window.scrollY-headerH();
+    window.scrollTo(0,y);
+    setTimeout(()=>{html.style.scrollBehavior=prev||'';},50);
+  });
+});
+
+window.addEventListener('load',()=>{const b=document.getElementById('book');if(b){b.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));}});
+
+document.getElementById('waForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){alert('فضلاً اكتب اسمك أولاً');document.getElementById('f-name').focus();return;}
+  const type=document.getElementById('f-type').value;
+  const city=document.getElementById('f-city').value.trim()||'غير محدد';
+  const notes=document.getElementById('f-notes').value.trim()||'لا يوجد';
+  const msg="السلام عليكم، حابة أطلب:\nالاسم: "+name+"\nالطلب: "+type+"\nالمدينة: "+city+"\nملاحظة: "+notes;
+  window.open('https://wa.me/966552490925?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
